@@ -4,6 +4,7 @@
 // Modified by Kone Tshivhinda (Qoder) on 2026-10-31 - Force patched Guava in the formatter toolchain
 // Modified by Kone Tshivhinda (Qoder) on 2026-10-31 - Spring Boot 4.1.2 and JVM 25-compatible formatter
 // Modified by Kone Tshivhinda (Qoder) on 2026-10-31 - Enforce the 85% JaCoCo line-coverage MUST gate (P1 task 1.7)
+// Modified by Kone Tshivhinda (Hermes Agent) on 2026-12-01 - Bump Guava to 33.8.0-jre
 plugins {
     java
     jacoco
@@ -29,8 +30,8 @@ sourceSets {
 }
 dependencyLocking { lockAllConfigurations() }
 configurations.configureEach {
-    // google-java-format 1.30.0 pulls Guava 32.1.3 (CVE-2026-102554); 33.7.2 is binary compatible.
-    resolutionStrategy.force("com.google.guava:guava:33.7.2-jre")
+    // google-java-format 1.30.0 pulls Guava 32.1.3 (CVE-2026-102554); 33.8.0 is binary compatible.
+    resolutionStrategy.force("com.google.guava:guava:33.8.0-jre")
 }
 tasks.test { useJUnitPlatform(); finalizedBy(tasks.jacocoTestReport) }
 tasks.jacocoTestReport { dependsOn(tasks.test); reports { xml.required = true; html.required = true } }
