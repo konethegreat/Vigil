@@ -1,7 +1,9 @@
 # Written by Kone Tshivhinda (Claude Opus 5.5) on 2026-09-25 — Multi-toolchain CI image (Temurin 25, Python 3.13 + uv, Rust stable, Go, Node 24 + pnpm, buf, just) for docker-compose.ci.yml ci-backend (P0)
+# Modified by Kone Tshivhinda (Antigravity) on 2026-12-04 - Document scripts/ci/toolchains.pins as canonical pin source (MSG-017)
 #
 # Mirrors the GitHub Actions toolchains so `just ci` gives the same verdict as CI (skill §4.2).
-# Every version is pinned below; bump them together with the env blocks in
+# Every version is pinned below and must match scripts/ci/toolchains.pins (verified by
+# scripts/ci/check-toolchain-pins.py in pr-checks.yml); bump them together with the env blocks in
 # .github/workflows/ci-backend.yml and security-scan.yml. JDK, Go, Node, uv and buf are copied from
 # their official images; Debian 13's system Python is 3.13. Kotlin/Android and Elixir are not
 # included (bounded languages, P27/P28): scripts/ci/run-backend.sh reports them as SKIP and GitHub

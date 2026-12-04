@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Written by Kone Tshivhinda (Claude Opus 5.5) on 2026-09-25 — Local frontend CI runner: the ci-frontend.yml gates for apps/cockpit, a no-op until the cockpit exists (P0)
 # Modified by Kone Tshivhinda (Qoder) on 2026-10-31 — MODE=lint|test for the P1 `just lint` / `just test` surface
+# Modified by Kone Tshivhinda (Antigravity) on 2026-12-04 - Source canonical CI toolchain pins from scripts/ci/toolchains.pins (MSG-017)
 #
 # Usage: [MODE=all|lint|test] scripts/ci/run-frontend.sh   (docker-compose.ci.yml ci-frontend, or any machine with Node 24)
 # MODE defaults to all, which is what CI runs. lint selects Prettier, ESLint and tsc; test selects
@@ -9,6 +10,17 @@
 set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
+
+if [ -f scripts/ci/toolchains.pins ]; then
+  while IFS='=' read -r _key _val; do
+    case "$_key" in
+      '' | \#*) continue ;;
+    esac
+    if [ -z "${!_key+x}" ]; then
+      export "$_key=$_val"
+    fi
+  done < scripts/ci/toolchains.pins
+fi
 
 MODE="${MODE:-all}"
 case "$MODE" in

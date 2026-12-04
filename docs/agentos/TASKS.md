@@ -8,7 +8,7 @@ Each task is sized for a single pull request targeting `develop`, following `cho
 - [x] Reconcile open Next.js and npm minor/patch updates in `apps/cockpit` (PRs #100, #105, #106) and verify `ci-frontend` (`pnpm test`, `tsc`, `eslint`) passes.
 - [x] Reconcile open Python dependency updates (`mypy`, `pytest-asyncio`, `uv` group in `services/mind`, PRs #96, #97, #102) and verify `ruff`, `mypy --strict`, and `pytest` pass.
 - [ ] Reconcile open Gradle, GitHub Actions, and `eclipse-temurin` base image pin updates (PRs #95, #103, #104) and verify `ci-backend` and `security-scan` pass.
-- [ ] Add `CODEOWNERS` and document/consolidate CI toolchain version pins across `infra/docker/ci/Dockerfile`, `.github/workflows/`, and `scripts/ci/run-backend.sh` (`MSG-017`).
+- [x] Add `CODEOWNERS` and document/consolidate CI toolchain version pins across `infra/docker/ci/Dockerfile`, `.github/workflows/`, and `scripts/ci/run-backend.sh` (`MSG-017`).
 - [ ] Update `docs/PHASES_AND_TASKS.md` and `docs/AI_COMMUNICATION.md` to record resolved P1 residual items (`MSG-017`, `MSG-028`).
 
 ## Phase 2: Core Indexer Funnel (P6)

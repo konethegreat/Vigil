@@ -15,6 +15,7 @@
 # Modified by Kone Tshivhinda (Qoder) on 2026-10-31 — Refresh action pins (second batch)
 # Modified by Kone Tshivhinda (Qoder) on 2026-10-31 — Treat golden-path template packages as first party
 # Modified by Kone Tshivhinda (Qoder) on 2026-11-01 — Delegate Cargo licence metadata to cargo deny (P1 task 1.4)
+# Modified by Kone Tshivhinda (Antigravity) on 2026-12-04 - Consolidate Python and Rust pins with scripts/ci/toolchains.pins (MSG-017)
 name: sbom-license-scan
 
 on:
@@ -28,6 +29,11 @@ permissions:
 concurrency:
   group: sbom-license-scan-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # Canonical pins live in scripts/ci/toolchains.pins (checked by pr-checks.yml).
+  PYTHON_VERSION: "3.13"
+  RUST_PINNED_VERSION: "1.99.1"
 
 jobs:
   sbom-license-scan:
@@ -66,7 +72,7 @@ jobs:
         if: steps.cargo.outputs.present == 'true'
         uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # stable
         with:
-          toolchain: 1.99.1 # keep in step with templates/golden-paths/rust/rust-toolchain.toml
+          toolchain: ${{ env.RUST_PINNED_VERSION }} # keep in step with templates/golden-paths/rust/rust-toolchain.toml
       - name: Install cargo-deny
         if: steps.cargo.outputs.present == 'true'
         uses: taiki-e/install-action@86f7a0ffb25f40114606501a311ebcfaf882ea32 # v2
@@ -92,7 +98,7 @@ jobs:
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.13"
+          python-version: ${{ env.PYTHON_VERSION }}
 
       - name: Licence policy gate (ADR-0003)
         run: |

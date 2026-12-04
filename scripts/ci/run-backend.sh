@@ -6,6 +6,7 @@
 # Modified by Kone Tshivhinda (Qoder) on 2026-11-01 — Run the Java templates through the same gate (P1 task 1.4)
 # Modified by Kone Tshivhinda (Qoder) on 2026-11-01 — Run the TypeScript templates through the same gate (P1 task 1.4)
 # Modified by Kone Tshivhinda (Qoder) on 2026-11-01 — Run the Rust templates through the same gate (P1 task 1.4)
+# Modified by Kone Tshivhinda (Antigravity) on 2026-12-04 - Source canonical CI toolchain pins from scripts/ci/toolchains.pins (MSG-017)
 #
 # Usage: [MODE=all|lint|test] scripts/ci/run-backend.sh [all | python | java | rust | go | kotlin | elixir | proto | templates ...]
 # MODE defaults to all, which is what CI runs. lint selects formatters, linters and static checks;
@@ -19,7 +20,17 @@ set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 
-: "${GOLANGCI_LINT_VERSION:=v2.14.0}" # keep in step with ci-backend.yml
+if [ -f scripts/ci/toolchains.pins ]; then
+  while IFS='=' read -r _key _val; do
+    case "$_key" in
+      '' | \#*) continue ;;
+    esac
+    if [ -z "${!_key+x}" ]; then
+      export "$_key=$_val"
+    fi
+  done < scripts/ci/toolchains.pins
+fi
+: "${GOLANGCI_LINT_VERSION:=v2.14.0}" # canonical pin in scripts/ci/toolchains.pins
 
 MODE="${MODE:-all}"
 case "$MODE" in
