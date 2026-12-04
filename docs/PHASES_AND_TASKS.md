@@ -8,6 +8,7 @@
 <!-- Modified by Kone Tshivhinda (Gemini 4 Argon) on 2026-11-04 - Close P3 Warden Security Kernel after bindings and PG18 security suite merge; claim P4 Forge Datasets & Lakehouse -->
 <!-- Modified by Kone Tshivhinda (Gemini 4 Argon) on 2026-11-04 - Close P4 Forge Datasets & Lakehouse after PR #90 merge; claim P5 Core Ontology Metadata Service -->
 <!-- Modified by Kone Tshivhinda (Gemini 4 Argon) on 2026-11-04 - Close P5 Core Ontology Metadata Service after PR #92 merge; claim P6 Core Indexer (Funnel) -->
+<!-- Modified by Kone Tshivhinda (Antigravity) on 2026-12-04 - Record resolved P1 residual items (MSG-017, MSG-028) and close P1 -->
 
 # Vigil — Phases & Tasks (Master Project Plan)
 
@@ -113,7 +114,7 @@
 ---
 
 ## P1: Monorepo, Toolchains & Local Dev Environment
-**Status**: 🟡 Partial — Kone Tshivhinda (Qoder) | Started: 2026-10-31 | 1.1–1.4 and 1.7 complete; 1.5 remote protections and 1.6 registry-signed base images await owner configuration (MSG-017)
+**Status**: ✅ Complete - Kone Tshivhinda (Qoder, Hermes Agent, Antigravity) | Started: 2026-10-31 | Closed: 2026-12-04 - Tasks 1.1-1.7 complete: toolchain pins consolidated in scripts/ci/toolchains.pins with drift gate and CODEOWNERS (PR #125), MUST gates wired (PR #64), golden-path templates (PRs #66, #68, #70, #72), dev stack (PR #62), and dependency refreshes reconciled (PRs #117, #118); MSG-017 and MSG-028 resolved
 **Depends On**: P0
 **Blocks**: P2–P43
 **Complexity**: Medium
