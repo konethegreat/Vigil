@@ -1,3 +1,29 @@
 # Written by Kone Tshivhinda (Gemini 3.8 Flash) on 2026-10-16 — Repository code ownership rules
-# The repository owner is required to review all changes.
+# Modified by Kone Tshivhinda (Antigravity) on 2026-12-04 - Expand area ownership rules per repository conventions
+#
+# Default owner for all paths unless overridden below.
 * @konethegreat
+
+# Governance, CI/CD, and security configuration (P0/P1)
+/.github/ @konethegreat
+/scripts/ @konethegreat
+/infra/ @konethegreat
+/justfile @konethegreat
+/docker-compose.ci.yml @konethegreat
+/docker-compose.dev.yml @konethegreat
+
+# Architecture, ADRs, and living ledgers
+/docs/ @konethegreat
+/docs/adr/ @konethegreat
+/WORKLOG.md @konethegreat
+
+# Contracts, schemas, and generated SDKs (P2)
+/proto/ @konethegreat
+/sdks/ @konethegreat
+/packs/ @konethegreat
+
+# Services, apps, templates, and deployment manifests
+/services/ @konethegreat
+/apps/ @konethegreat
+/templates/ @konethegreat
+/deploy/ @konethegreat

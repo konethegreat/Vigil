@@ -1,0 +1,33 @@
+# Written by Kone Tshivhinda (Antigravity) on 2026-12-04 - Canonical CI toolchain version pins (MSG-017)
+#
+# Single source of truth for CI toolchain versions across:
+#   - infra/docker/ci/Dockerfile
+#   - .github/workflows/*.yml
+#   - docker-compose.ci.yml
+#   - scripts/ci/run-backend.sh and scripts/ci/run-frontend.sh
+#   - .python-version and templates/golden-paths/rust/rust-toolchain.toml
+#
+# Verified by scripts/ci/check-toolchain-pins.py in pr-checks.yml.
+
+DEBIAN_TAG=trixie-slim
+PYTHON_VERSION=3.13
+UV_VERSION=0.12.18
+JAVA_VERSION=25
+TEMURIN_TAG=25-jdk-noble
+ANDROID_JAVA_VERSION=21
+NODE_VERSION=24
+NODE_FULL_VERSION=24.21.0
+PNPM_VERSION=12.6.0
+GO_VERSION=1.27.1
+GOLANGCI_LINT_VERSION=v2.14.0
+GOVULNCHECK_VERSION=v1.8.0
+RUST_TOOLCHAIN=stable
+RUST_PINNED_VERSION=1.99.1
+BUF_VERSION=1.73.0
+JUST_VERSION=1.58.0
+OTP_VERSION=28
+ELIXIR_VERSION=1.19
+SEMGREP_VERSION=1.178.0
+BANDIT_VERSION=1.9.4
+GITLEAKS_VERSION=8.30.1
+PIP_AUDIT_VERSION=2.10.1

@@ -13,6 +13,7 @@
 # Modified by Kone Tshivhinda (Qoder) on 2026-10-31 — Verify the golden-path templates (P1 task 1.4)
 # Modified by Kone Tshivhinda (Qoder) on 2026-11-01 — Add the Java 25 toolchain to the templates job (P1 task 1.4)
 # Modified by Kone Tshivhinda (Qoder) on 2026-11-01 — Add the Node 24 and pnpm toolchains to the templates job (P1 task 1.4)
+# Modified by Kone Tshivhinda (Antigravity) on 2026-12-04 - Reference scripts/ci/toolchains.pins as canonical pin source (MSG-017)
 name: ci-backend
 
 on:
@@ -28,6 +29,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
+  # Canonical pins live in scripts/ci/toolchains.pins (checked by pr-checks.yml).
   PYTHON_VERSION: "3.13"
   JAVA_VERSION: "25"
   NODE_VERSION: "24" # Node 24 LTS (INSTRUCTIONS §6)
