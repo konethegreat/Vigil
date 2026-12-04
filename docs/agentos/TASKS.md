@@ -1,4 +1,5 @@
 <!-- Written by Kone Tshivhinda (Hermes Agent) on 2026-11-17 - AgentOS working plan tasks for vigil -->
+<!-- Modified by Kone Tshivhinda (Antigravity) on 2026-12-04 - Tick P1 residual closures docs task (TASK-396) -->
 
 # AgentOS Working Plan: Tasks
 
@@ -9,7 +10,7 @@ Each task is sized for a single pull request targeting `develop`, following `cho
 - [x] Reconcile open Python dependency updates (`mypy`, `pytest-asyncio`, `uv` group in `services/mind`, PRs #96, #97, #102) and verify `ruff`, `mypy --strict`, and `pytest` pass.
 - [ ] Reconcile open Gradle, GitHub Actions, and `eclipse-temurin` base image pin updates (PRs #95, #103, #104) and verify `ci-backend` and `security-scan` pass.
 - [x] Add `CODEOWNERS` and document/consolidate CI toolchain version pins across `infra/docker/ci/Dockerfile`, `.github/workflows/`, and `scripts/ci/run-backend.sh` (`MSG-017`).
-- [ ] Update `docs/PHASES_AND_TASKS.md` and `docs/AI_COMMUNICATION.md` to record resolved P1 residual items (`MSG-017`, `MSG-028`).
+- [x] Update `docs/PHASES_AND_TASKS.md` and `docs/AI_COMMUNICATION.md` to record resolved P1 residual items (`MSG-017`, `MSG-028`).
 
 ## Phase 2: Core Indexer Funnel (P6)
 - [ ] Define `proto/vigil/indexer/v1` contracts (`IndexerService`, watermark events, conflict policies) and verify `buf lint`, `buf breaking`, and `sdks/_codegen/verify.sh`.
