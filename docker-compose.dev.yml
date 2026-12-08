@@ -102,7 +102,7 @@ services:
       timeout: 3s
       retries: 20
   core-test:
-    image: gradle:9.8.2-jdk25
+    image: gradle:9.9.1-jdk25
     profiles: [checks]
     working_dir: /workspace
     environment:
