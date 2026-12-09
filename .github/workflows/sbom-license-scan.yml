@@ -15,6 +15,7 @@
 # Modified by Kone Tshivhinda (Qoder) on 2026-10-31 — Refresh action pins (second batch)
 # Modified by Kone Tshivhinda (Qoder) on 2026-10-31 — Treat golden-path template packages as first party
 # Modified by Kone Tshivhinda (Qoder) on 2026-11-01 — Delegate Cargo licence metadata to cargo deny (P1 task 1.4)
+# Modified by Kone Tshivhinda (Qoder) on 2026-12-09 — Retry Maven POM lookups, identify the client, lower the burst
 # Modified by Kone Tshivhinda (Antigravity) on 2026-12-04 - Consolidate Python and Rust pins with scripts/ci/toolchains.pins (MSG-017)
 name: sbom-license-scan
 
@@ -58,7 +59,7 @@ jobs:
           fi
 
       - name: Syft SBOM (SPDX JSON), uploaded as a workflow artifact
-        uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         env:
           SYFT_JAVASCRIPT_SEARCH_REMOTE_LICENSES: "true"
           SYFT_PYTHON_SEARCH_REMOTE_LICENSES: "true"
@@ -75,7 +76,7 @@ jobs:
           toolchain: ${{ env.RUST_PINNED_VERSION }} # keep in step with templates/golden-paths/rust/rust-toolchain.toml
       - name: Install cargo-deny
         if: steps.cargo.outputs.present == 'true'
-        uses: taiki-e/install-action@ab49d3c64680143e184118bed66a46419fc15519 # v2
+        uses: taiki-e/install-action@b4a0145386adfac90a0e85917a881f5755a52721 # v2
         with:
           tool: cargo-deny
 
@@ -110,11 +111,12 @@ jobs:
           import os
           import re
           import sys
+          import time
           import tomllib
           from concurrent.futures import ThreadPoolExecutor
           from pathlib import Path
           from urllib.parse import unquote
-          from urllib.request import urlopen
+          from urllib.request import Request, urlopen
           from xml.etree import ElementTree
 
           import yaml
@@ -193,11 +195,19 @@ jobs:
                   "https://repo1.maven.org/maven2/"
                   f"{group.replace('.', '/')}/{artifact}/{version}/{artifact}-{version}.pom"
               )
-              try:
-                  with urlopen(url, timeout=15) as response:
-                      return ElementTree.fromstring(response.read())
-              except Exception:  # unavailable or malformed POM: stay fail-closed
-                  return None
+              request = Request(url, headers={"User-Agent": "vigil-licence-gate/1.0"})
+              for attempt in range(3):
+                  try:
+                      with urlopen(request, timeout=20) as response:
+                          return ElementTree.fromstring(response.read())
+                  except Exception as error:  # unavailable or malformed POM: stay fail-closed
+                      if attempt == 2:
+                          print(
+                              f"    POM lookup failed for {group}:{artifact}:{version}: {error}",
+                              file=sys.stderr,
+                          )
+                          return None
+                      time.sleep(1 + attempt)
 
 
           def licence_names(root):
@@ -408,7 +418,7 @@ jobs:
               if ref.get("referenceType") == "purl"
               and str(ref.get("referenceLocator", "")).startswith("pkg:maven/")
           }
-          with ThreadPoolExecutor(max_workers=8) as pool:
+          with ThreadPoolExecutor(max_workers=4) as pool:
               resolved = dict(zip(missing_maven, pool.map(pom_expression, missing_maven)))
           for pkg in packages:
               expressions = [pkg.get(key) for key in ("licenseConcluded", "licenseDeclared")]
