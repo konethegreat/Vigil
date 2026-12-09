@@ -2,6 +2,7 @@
 # Written by Kone Tshivhinda (Claude Opus 5.5) on 2026-09-25 — Vigil compliance validator: branch, hygiene, WORKLOG, append-only ledgers, attribution, PR title, phase claim (P0)
 # Modified by Kone Tshivhinda (Claude Opus 5.5) on 2026-09-25 — P0 review: PR-base rule, preserved attribution, accepted-ADR immutability, more file types
 # Modified by Kone Tshivhinda (OpenAI Codex GPT-6) on 2026-09-25 — Recognise Codex workspace branches
+# Modified by Kone Tshivhinda (Qoder) on 2026-12-09 — Pass Dependabot bot branches: exempt naming and WORKLOG, keep the develop base (MSG-055)
 """Vigil — Project Compliance Validator.
 
 Automates the checkable parts of INSTRUCTIONS.md and docs/BRANCHING_STRATEGY.md. It runs as a
@@ -10,11 +11,12 @@ pre-commit hook (local mode) and in .github/workflows/pr-checks.yml (--ci mode).
 Checks:
   1. Branch      no work on main/develop/master; feature|bugfix/P<ID>-<slug>, hotfix|fix|chore/<slug>,
                  release/v<X.Y.Z>. GITHUB_HEAD_REF is read before git, because pull_request checkouts
-                 are detached (docs/AI_COMMUNICATION.md MSG-004).
+                 are detached (docs/AI_COMMUNICATION.md MSG-004). dependabot/* bot branches are exempt.
   2. Hygiene     no tracked docs/engineers/* (except .gitkeep), .env/.env.* (.env.example is allowed),
                  node_modules/, __pycache__/, .venv/, target/, build/, dist/, and no tracked file that
                  .gitignore says must stay untracked. Lockfiles are required, never forbidden (MSG-005).
   3. WORKLOG     local: NOTICE when WORKLOG.md is not modified. --ci: FAIL unless the branch changes it.
+                 dependabot/* bot branches are exempt; the maintainer adds the row at merge time.
   4. Ledgers     --ci: WORKLOG.md and docs/API_DESIGN.md lose no lines; every docs/AI_COMMUNICATION.md
                  MSG-NNN row keeps every cell except its final Status cell.
   5. Attribution --ci: added/modified code, config and docs/*.md files carry "Written by" or
@@ -43,6 +45,8 @@ from pathlib import Path
 
 PROTECTED_BRANCHES = ("main", "develop", "master")
 VALID_PREFIXES = ("feature/", "bugfix/", "hotfix/", "release/", "fix/", "chore/", "codex/")
+# GitHub names Dependabot branches itself; the bot cannot use the human conventions below (MSG-055).
+BOT_PREFIXES = ("dependabot/",)
 _SLUG = r"[a-z0-9]+(?:-[a-z0-9]+)*"  # lowercase kebab-case (BRANCHING_STRATEGY §1)
 BRANCH_PATTERNS: dict[str, tuple[re.Pattern[str], str]] = {
     "codex/": (re.compile(rf"codex/{_SLUG}"), "codex/mission-foundation"),
@@ -198,6 +202,11 @@ def current_branch() -> str:
         return run_git(["symbolic-ref", "--short", "HEAD"])
 
 
+def is_bot_branch(branch: str) -> bool:
+    """Dependabot branches, which the bot names and cannot rename (MSG-055)."""
+    return branch.startswith(BOT_PREFIXES)
+
+
 def validate_active_branch(report: Report, *, ci: bool, base: str) -> str | None:
     branch = current_branch()
     report.section("Branch", f"Checking active branch: {branch}")
@@ -216,6 +225,13 @@ def validate_active_branch(report: Report, *, ci: bool, base: str) -> str | None
 
     if ci and branch == "main" and base == "develop":
         report.notice("Back-merge PR main → develop (BRANCHING_STRATEGY §3): allowed.")
+        return branch
+
+    if is_bot_branch(branch):
+        report.notice(
+            "Dependabot bot branch: naming and WORKLOG rules are advisory; the lockfile and "
+            "manifest diff is reviewed in the PR itself (MSG-055)."
+        )
         return branch
 
     if branch in PROTECTED_BRANCHES:
@@ -328,9 +344,15 @@ def locally_modified() -> set[str]:
 
 
 def validate_worklog_updated(
-    report: Report, *, ci: bool, changed: list[str] | None
+    report: Report, *, ci: bool, changed: list[str] | None, branch: str | None
 ) -> None:
     report.section("WORKLOG", "Checking WORKLOG.md status...")
+    if branch and is_bot_branch(branch):
+        report.notice(
+            "Dependabot PR: the maintainer gives the WORKLOG row at merge time; "
+            "the bot cannot edit WORKLOG.md (INSTRUCTIONS §12, MSG-055)."
+        )
+        return
     if not ci:
         if WORKLOG not in locally_modified():
             report.notice(
@@ -500,6 +522,13 @@ def validate_pr_base(report: Report, branch: str, base: str) -> None:
     report.section("PR base", f"Checking that '{branch}' may target '{base}'...")
     if branch == "main" and base == "develop":
         return  # back-merge (BRANCHING_STRATEGY §3)
+    if is_bot_branch(branch):
+        if base != "develop":
+            report.error(
+                f"Dependabot PR '{branch}' must target 'develop', not '{base}' "
+                "(BRANCHING_STRATEGY §1, MSG-055)."
+            )
+        return
     allowed = PR_BASE_PREFIXES.get(base)
     if allowed is None:
         report.error(f"PRs target 'develop' or 'main', not '{base}' (BRANCHING_STRATEGY §1).")
@@ -560,6 +589,7 @@ def parse_args(argv: list[str] | None) -> argparse.Namespace:
         description="Vigil — Project Compliance Validator (INSTRUCTIONS.md §11, BRANCHING_STRATEGY).",
         epilog=(
             "Local mode (pre-commit): branch, hygiene, WORKLOG notice, PR title if given, phase claim. "
+            "Dependabot bot branches skip the branch-naming and WORKLOG rules but must target develop. "
             "--ci adds the base-branch checks: PR base, WORKLOG updated, append-only ledgers, "
             "attribution (present and preserved), accepted-ADR immutability. "
             "Environment: GITHUB_HEAD_REF (PR head branch), GITHUB_BASE_REF (base), PR_TITLE."
@@ -614,7 +644,7 @@ def main(argv: list[str] | None = None) -> int:
     merge_base = resolve_merge_base(report, base) if args.ci else None
     if merge_base is not None:
         changed = changed_files(merge_base)
-    validate_worklog_updated(report, ci=args.ci, changed=changed)
+    validate_worklog_updated(report, ci=args.ci, changed=changed, branch=branch)
     if merge_base is not None and changed is not None:
         validate_append_only(report, merge_base)
         validate_attribution(report, changed)
