@@ -3,9 +3,13 @@
 # Modified by Kone Tshivhinda (Qoder) on 2026-10-31 — Ignore pending majors until the toolchain supports them
 # Modified by Kone Tshivhinda (Qoder) on 2026-10-31 — Watch Dockerfiles in their actual directories, not the repository root
 # Modified by Kone Tshivhinda (Qoder) on 2026-10-31 — Hold container runtimes at the versions the project supports
+# Modified by Kone Tshivhinda (Qoder) on 2026-12-09 — Target develop and pass pr-checks directly (MSG-055)
 #
-# Dependabot PRs are advisory: INSTRUCTIONS §12 requires a WORKLOG row and §8 an attribution line per
-# change, which the bot cannot add, so maintainers port each batch into a governed `chore/repo` branch.
+# Dependabot PRs now pass pr-checks as they open: scripts/validate-compliance.py exempts `dependabot/*`
+# branches from the branch-naming and WORKLOG rules (the bot cannot rename a branch or edit WORKLOG.md),
+# still requires the `develop` base, and the bot titles already use the `chore(repo)`/`ci(repo)` prefixes.
+# Every ecosystem pins target-branch develop so a future default-branch change cannot retarget the bot.
+# The maintainer appends the WORKLOG row when a batch merges.
 # The lockfiles must be updated by the ecosystem itself (`pnpm`, `uv`, Gradle), which is why npm points at
 # the workspace root and Python uses the uv ecosystem rather than pip. Each Docker ecosystem entry
 # names a directory that really contains a Dockerfile, because the updater scans only that directory.
@@ -15,6 +19,7 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    target-branch: "develop"
     commit-message:
       prefix: "ci(repo)"
     open-pull-requests-limit: 5
@@ -27,6 +32,7 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    target-branch: "develop"
     commit-message:
       prefix: "chore(repo)"
     open-pull-requests-limit: 5
@@ -49,6 +55,7 @@ updates:
     directory: "/services/mind"
     schedule:
       interval: "weekly"
+    target-branch: "develop"
     commit-message:
       prefix: "chore(repo)"
     open-pull-requests-limit: 5
@@ -61,6 +68,7 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    target-branch: "develop"
     commit-message:
       prefix: "chore(repo)"
     open-pull-requests-limit: 5
@@ -77,6 +85,7 @@ updates:
     directory: "/apps/cockpit"
     schedule:
       interval: "weekly"
+    target-branch: "develop"
     commit-message:
       prefix: "ci(repo)"
     open-pull-requests-limit: 2
@@ -92,6 +101,7 @@ updates:
     directory: "/services/core"
     schedule:
       interval: "weekly"
+    target-branch: "develop"
     commit-message:
       prefix: "ci(repo)"
     open-pull-requests-limit: 2
@@ -110,6 +120,7 @@ updates:
     directory: "/services/mind"
     schedule:
       interval: "weekly"
+    target-branch: "develop"
     commit-message:
       prefix: "ci(repo)"
     open-pull-requests-limit: 2
@@ -125,6 +136,7 @@ updates:
     directory: "/infra/docker/ci"
     schedule:
       interval: "weekly"
+    target-branch: "develop"
     commit-message:
       prefix: "ci(repo)"
     open-pull-requests-limit: 2
@@ -136,6 +148,7 @@ updates:
     directory: "/infra/docker/postgres"
     schedule:
       interval: "weekly"
+    target-branch: "develop"
     commit-message:
       prefix: "ci(repo)"
     open-pull-requests-limit: 2
