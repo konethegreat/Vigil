@@ -3,6 +3,7 @@
 # Modified by Kone Tshivhinda (Qoder) on 2026-10-31 - Declare licence and scope CI lint exemption
 # Modified by Kone Tshivhinda (Qoder) on 2026-10-31 - Refresh runtime and dev dependency floors
 # Modified by Kone Tshivhinda (Qoder) on 2026-10-31 - Add the mypy --strict MUST gate
+# Modified by Kone Tshivhinda (Qoder) on 2026-12-09 - Align the dev floors with the locked ruff 0.17.6 and pytest-asyncio 1.5.0 (advisory Dependabot batch)
 [project]
 name = "vigil-mind"
 version = "0.1.0"
@@ -18,9 +19,9 @@ dependencies = [
 dev = [
     "mypy>=2.4.1,<3",
     "pytest>=9.2,<10",
-    "pytest-asyncio>=1.4.1.post1,<2",
+    "pytest-asyncio>=1.5.0,<2",
     "pytest-cov>=7.1,<8",
-    "ruff>=0.17.4,<1",
+    "ruff>=0.17.6,<1",
 ]
 
 [tool.mypy]
