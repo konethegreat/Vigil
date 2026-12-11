@@ -76,7 +76,7 @@ jobs:
           toolchain: ${{ env.RUST_PINNED_VERSION }} # keep in step with templates/golden-paths/rust/rust-toolchain.toml
       - name: Install cargo-deny
         if: steps.cargo.outputs.present == 'true'
-        uses: taiki-e/install-action@b4a0145386adfac90a0e85917a881f5755a52721 # v2
+        uses: taiki-e/install-action@ba5e746c23a7afe3397118297613968c6e2d46e6 # v2
         with:
           tool: cargo-deny
 
