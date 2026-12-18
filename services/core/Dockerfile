@@ -2,7 +2,7 @@
 # Modified by Kone Tshivhinda (OpenAI Codex GPT-6) on 2026-09-25 - Recovery verification
 # Modified by Kone Tshivhinda (Qoder) on 2026-10-31 - Match the Gradle wrapper version (9.8.2)
 # Modified by Kone Tshivhinda (Hermes Agent) on 2026-12-01 - Align Gradle 9.9.1 and eclipse-temurin 25-jre digest
-FROM gradle:9.9.3-jdk25@sha256:eac075c62b05b8129307dace8bdfd5da4e7c9c87ef0fc896324ef1608bab8742 AS build
+FROM gradle:9.9.4-jdk25@sha256:252142bf1c383d09281569bafad41e4cd4e5bb1e08f275fe3e735adb761e20e4 AS build
 WORKDIR /workspace
 COPY build.gradle.kts settings.gradle.kts gradle.properties gradle.lockfile ./
 COPY services/core services/core
